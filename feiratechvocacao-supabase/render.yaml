@@ -1,0 +1,27 @@
+# Blueprint do Render.com — app sem estado; os dados ficam no Postgres do
+# Supabase (DATABASE_URL), não em disco local. Por isso não precisa mais de
+# disco persistente nem do plano pago: dá para rodar no plano FREE do Render.
+# Uso: Render > New > Blueprint > aponte para o repositório.
+services:
+  - type: web
+    name: feira-tech-vocacao
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT --access-logfile -
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Connection string do Supabase (Project Settings > Database >
+      # Connection string > aba "Transaction pooler", porta 6543 - melhor
+      # para apps com varias conexoes curtas, como esta).
+      - key: DATABASE_URL
+        sync: false             # o Render pergunta o valor no primeiro deploy
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      # Endereco publico usado nos QR Codes (recomendado: dominio proprio).
+      # - key: PUBLIC_URL
+      #   value: https://feira.vocacao.org.br

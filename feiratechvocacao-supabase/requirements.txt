@@ -1,0 +1,8 @@
+# Dependências da Feira Tech dos Jovens da Vocação
+Flask==3.1.0
+qrcode==8.0
+Pillow==11.0.0
+gunicorn==23.0.0
+# Driver do PostgreSQL, usado só quando DATABASE_URL está definido (Supabase).
+# Sem DATABASE_URL, o app continua usando SQLite normalmente.
+psycopg2-binary==2.9.10
